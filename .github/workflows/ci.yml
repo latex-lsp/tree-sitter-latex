@@ -93,10 +93,10 @@ jobs:
       - name: Set up tree-sitter
         uses: tree-sitter/setup-action/cli@v2
       - name: Generate parser.c for old version
-        run: tree-sitter generate --no-bindings
+        run: tree-sitter generate
         working-directory: old
       - name: Generate parser.c for new version
-        run: tree-sitter generate --no-bindings
+        run: tree-sitter generate
         working-directory: new
       - name: Check LARGE_STATE_COUNT
         run: |
