@@ -53,6 +53,7 @@ module.exports = grammar({
     $._trivia_raw_env_luacode_star,
     $._trivia_raw_env_sagesilent,
     $._trivia_raw_env_sageblock,
+    $._listing_options_start,
   ],
   word: $ => $.command_name,
   rules: {
@@ -534,8 +535,15 @@ module.exports = grammar({
       name: 'lstlisting',
       content: $ =>
         field('code', alias($._trivia_raw_env_listing, $.source_code)),
-      options: undefined,
+      options: $ => field('options', optional(alias($._listing_options, $.brack_group_key_value))),
     }),
+
+    _listing_options: $ =>
+      seq(
+        alias($._listing_options_start, '['),
+        sepBy(field('pair', $.key_value_pair), ','),
+        ']',
+      ),
 
     ...specialEnvironment({
       rule: 'minted_environment',

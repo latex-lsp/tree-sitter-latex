@@ -16,11 +16,11 @@ enum TokenType {
   TRIVIA_RAW_ENV_LUACODE_STAR,
   TRIVIA_RAW_ENV_SAGESILENT,
   TRIVIA_RAW_ENV_SAGEBLOCK,
+  LISTING_OPTIONS_START,
 };
 
-static bool find_verbatim(TSLexer *lexer, const char *keyword,
-                          bool is_command_name) {
-  bool has_marked = false;
+static bool find_verbatim_after_prefix(TSLexer *lexer, const char *keyword,
+                                       bool is_command_name, bool has_marked) {
   while (true) {
     if (lexer->eof(lexer)) {
       break;
@@ -81,6 +81,34 @@ static bool find_verbatim(TSLexer *lexer, const char *keyword,
   return has_marked;
 }
 
+static bool find_verbatim(TSLexer *lexer, const char *keyword,
+                          bool is_command_name) {
+  return find_verbatim_after_prefix(lexer, keyword, is_command_name, false);
+}
+
+static bool scan_listing(TSLexer *lexer, bool options_valid) {
+  bool has_marked = false;
+  if (options_valid) {
+    // Once the listing reaches its first newline, brackets are part of the code.
+    while (lexer->lookahead == ' ' || lexer->lookahead == '\t') {
+      lexer->advance(lexer, false);
+      has_marked = true;
+    }
+
+    if (lexer->lookahead == '[') {
+      lexer->advance(lexer, false);
+      lexer->result_symbol = LISTING_OPTIONS_START;
+      return true;
+    }
+
+    if (has_marked) {
+      lexer->mark_end(lexer);
+    }
+  }
+
+  return find_verbatim_after_prefix(lexer, "\\end{lstlisting}", false, has_marked);
+}
+
 void *tree_sitter_latex_external_scanner_create() { return NULL; }
 
 void tree_sitter_latex_external_scanner_destroy(void *payload) {}
@@ -118,7 +146,7 @@ bool tree_sitter_latex_external_scanner_scan(void *payload, TSLexer *lexer,
   case TRIVIA_RAW_ENV_VERBATIM:
     return find_verbatim(lexer, "\\end{verbatim}", false);
   case TRIVIA_RAW_ENV_LISTING:
-    return find_verbatim(lexer, "\\end{lstlisting}", false);
+    return scan_listing(lexer, valid_symbols[LISTING_OPTIONS_START]);
   case TRIVIA_RAW_ENV_MINTED:
     return find_verbatim(lexer, "\\end{minted}", false);
   case TRIVIA_RAW_ENV_PYCODE:

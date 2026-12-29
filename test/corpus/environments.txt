@@ -190,6 +190,49 @@ Bar
     (word)))
 
 ================================================================================
+Listing environment with options
+================================================================================
+
+\begin{lstlisting} [style=Python]
+print("hello")
+\end{lstlisting}
+
+\begin{lstlisting}
+[1, 2]
+\end{lstlisting}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (listing_environment
+    (begin
+      (curly_group_text
+        (text
+          (word)))
+      (brack_group_key_value
+        (key_value_pair
+          (text
+            (word))
+          (value
+            (text
+              (word))))))
+    (source_code)
+    (end
+      (curly_group_text
+        (text
+          (word)))))
+  (listing_environment
+    (begin
+      (curly_group_text
+        (text
+          (word))))
+    (source_code)
+    (end
+      (curly_group_text
+        (text
+          (word))))))
+
+================================================================================
 Minted environment
 ================================================================================
 
