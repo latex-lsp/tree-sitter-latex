@@ -53,6 +53,7 @@ module.exports = grammar({
     $._trivia_raw_env_luacode_star,
     $._trivia_raw_env_sagesilent,
     $._trivia_raw_env_sageblock,
+    $._trivia_raw_expl3,
   ],
   word: $ => $.command_name,
   rules: {
@@ -69,6 +70,27 @@ module.exports = grammar({
         field('begin', '\\iffalse'),
         field('comment', optional(alias($._trivia_raw_fi, $.comment))),
         field('end', optional('\\fi')),
+      ),
+
+    //--- expl3
+
+    // Everything with the syntax of expl3, where `_` and `:` are letters. It ends
+    // at `\ExplSyntaxOff`, or else with the group, environment or file around it.
+    expl3_region: $ =>
+      prec.right(
+        seq(
+          field(
+            'begin',
+            choice(
+              '\\ExplSyntaxOn',
+              '\\ProvidesExplPackage',
+              '\\ProvidesExplClass',
+              '\\ProvidesExplFile',
+            ),
+          ),
+          field('code', optional(alias($._trivia_raw_expl3, $.source_code))),
+          field('end', optional('\\ExplSyntaxOff')),
+        ),
       ),
 
     //--- Content
@@ -91,6 +113,7 @@ module.exports = grammar({
         $.luacode_environment,
         $.sagesilent_environment,
         $.sageblock_environment,
+        $.expl3_region,
         $.generic_environment,
         $.math_environment,
         $._text_content,

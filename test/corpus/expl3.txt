@@ -1,0 +1,143 @@
+================================================================================
+expl3 region
+================================================================================
+
+\ExplSyntaxOn
+\cs_new:Npn \foo_bar:n #1 { $ \{ ~ }
+\ExplSyntaxOff
+$a_b$
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (expl3_region
+    (source_code))
+  (inline_formula
+    (text
+      (word)
+      (subscript
+        (letter)))))
+
+================================================================================
+expl3 region in a group
+================================================================================
+
+\AtBeginDocument{\ExplSyntaxOn \foo:n { a } } Test
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (generic_command
+    (command_name)
+    (curly_group
+      (expl3_region
+        (source_code))))
+  (text
+    (word)))
+
+================================================================================
+expl3 region with end marker in a comment or name
+================================================================================
+
+\ExplSyntaxOn
+% } \ExplSyntaxOff
+\ExplSyntaxOff_foo:
+\ExplSyntaxOff
+Test
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (expl3_region
+    (source_code))
+  (text
+    (word)))
+
+================================================================================
+expl3 package
+================================================================================
+
+\RequirePackage{foo}
+\ProvidesExplPackage{bar}{2025-01-01}{1.0}{Bar}
+\tl_new:N \l_bar_tl
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (package_include
+    (curly_group_path_list
+      (path)))
+  (expl3_region
+    (source_code)))
+
+================================================================================
+Empty expl3 region
+================================================================================
+
+\ExplSyntaxOn\ExplSyntaxOff
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (expl3_region))
+
+================================================================================
+expl3 region with nested end marker
+================================================================================
+
+\ExplSyntaxOn
+\foo:n { \ExplSyntaxOff \input{#1} \ExplSyntaxOn }
+\ExplSyntaxOff
+Test
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (expl3_region
+    (source_code))
+  (text
+    (word)))
+
+================================================================================
+Unfinished group in expl3 region
+================================================================================
+
+\ExplSyntaxOn
+\foo:n { a
+\ExplSyntaxOff
+Test {a}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (expl3_region
+    (source_code))
+  (text
+    (word))
+  (curly_group
+    (text
+      (word))))
+
+================================================================================
+Unfinished expl3 region in an environment
+================================================================================
+
+\begin{document}
+\ExplSyntaxOn
+\begin{foo} \end{foo} \foo:n { \end{bar} }
+\end{document}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (generic_environment
+    (begin
+      (curly_group_text
+        (text
+          (word))))
+    (expl3_region
+      (source_code))
+    (end
+      (curly_group_text
+        (text
+          (word))))))

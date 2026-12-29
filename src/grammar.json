@@ -68,6 +68,77 @@
         }
       ]
     },
+    "expl3_region": {
+      "type": "PREC_RIGHT",
+      "value": 0,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "FIELD",
+            "name": "begin",
+            "content": {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "STRING",
+                  "value": "\\ExplSyntaxOn"
+                },
+                {
+                  "type": "STRING",
+                  "value": "\\ProvidesExplPackage"
+                },
+                {
+                  "type": "STRING",
+                  "value": "\\ProvidesExplClass"
+                },
+                {
+                  "type": "STRING",
+                  "value": "\\ProvidesExplFile"
+                }
+              ]
+            }
+          },
+          {
+            "type": "FIELD",
+            "name": "code",
+            "content": {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "_trivia_raw_expl3"
+                  },
+                  "named": true,
+                  "value": "source_code"
+                },
+                {
+                  "type": "BLANK"
+                }
+              ]
+            }
+          },
+          {
+            "type": "FIELD",
+            "name": "end",
+            "content": {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "STRING",
+                  "value": "\\ExplSyntaxOff"
+                },
+                {
+                  "type": "BLANK"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
     "_root_content": {
       "type": "CHOICE",
       "members": [
@@ -156,6 +227,10 @@
         {
           "type": "SYMBOL",
           "name": "sageblock_environment"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "expl3_region"
         },
         {
           "type": "SYMBOL",
@@ -7512,6 +7587,10 @@
     {
       "type": "SYMBOL",
       "name": "_trivia_raw_env_sageblock"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_trivia_raw_expl3"
     }
   ],
   "inline": [],
