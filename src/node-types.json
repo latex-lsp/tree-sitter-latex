@@ -875,6 +875,10 @@
           "named": true
         },
         {
+          "type": "expl3_region",
+          "named": true
+        },
+        {
           "type": "generic_command",
           "named": true
         },
@@ -1322,6 +1326,10 @@
         },
         {
           "type": "environment_definition",
+          "named": true
+        },
+        {
+          "type": "expl3_region",
           "named": true
         },
         {
@@ -2482,6 +2490,10 @@
           "named": true
         },
         {
+          "type": "expl3_region",
+          "named": true
+        },
+        {
           "type": "generic_command",
           "named": true
         },
@@ -3430,6 +3442,10 @@
           "named": true
         },
         {
+          "type": "expl3_region",
+          "named": true
+        },
+        {
           "type": "generic_command",
           "named": true
         },
@@ -3772,6 +3788,10 @@
           "named": true
         },
         {
+          "type": "expl3_region",
+          "named": true
+        },
+        {
           "type": "generic_command",
           "named": true
         },
@@ -4017,6 +4037,54 @@
     }
   },
   {
+    "type": "expl3_region",
+    "named": true,
+    "fields": {
+      "begin": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "\\ExplSyntaxOn",
+            "named": false
+          },
+          {
+            "type": "\\ProvidesExplClass",
+            "named": false
+          },
+          {
+            "type": "\\ProvidesExplFile",
+            "named": false
+          },
+          {
+            "type": "\\ProvidesExplPackage",
+            "named": false
+          }
+        ]
+      },
+      "code": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "source_code",
+            "named": true
+          }
+        ]
+      },
+      "end": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "\\ExplSyntaxOff",
+            "named": false
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "generic_command",
     "named": true,
     "fields": {
@@ -4189,6 +4257,10 @@
         },
         {
           "type": "environment_definition",
+          "named": true
+        },
+        {
+          "type": "expl3_region",
           "named": true
         },
         {
@@ -4913,6 +4985,10 @@
         },
         {
           "type": "environment_definition",
+          "named": true
+        },
+        {
+          "type": "expl3_region",
           "named": true
         },
         {
@@ -5756,6 +5832,10 @@
           "named": true
         },
         {
+          "type": "expl3_region",
+          "named": true
+        },
+        {
           "type": "generic_command",
           "named": true
         },
@@ -6065,6 +6145,10 @@
         },
         {
           "type": "environment_definition",
+          "named": true
+        },
+        {
+          "type": "expl3_region",
           "named": true
         },
         {
@@ -6725,6 +6809,10 @@
           "named": true
         },
         {
+          "type": "expl3_region",
+          "named": true
+        },
+        {
           "type": "generic_command",
           "named": true
         },
@@ -7044,6 +7132,10 @@
         },
         {
           "type": "environment_definition",
+          "named": true
+        },
+        {
+          "type": "expl3_region",
           "named": true
         },
         {
@@ -7489,6 +7581,10 @@
           "named": true
         },
         {
+          "type": "expl3_region",
+          "named": true
+        },
+        {
           "type": "generic_command",
           "named": true
         },
@@ -7778,6 +7874,10 @@
         },
         {
           "type": "environment_definition",
+          "named": true
+        },
+        {
+          "type": "expl3_region",
           "named": true
         },
         {
@@ -8111,6 +8211,10 @@
           "named": true
         },
         {
+          "type": "expl3_region",
+          "named": true
+        },
+        {
           "type": "generic_command",
           "named": true
         },
@@ -8441,6 +8545,10 @@
           "named": true
         },
         {
+          "type": "expl3_region",
+          "named": true
+        },
+        {
           "type": "generic_command",
           "named": true
         },
@@ -8756,6 +8864,10 @@
         },
         {
           "type": "environment_definition",
+          "named": true
+        },
+        {
+          "type": "expl3_region",
           "named": true
         },
         {
@@ -9947,6 +10059,14 @@
     "named": false
   },
   {
+    "type": "\\ExplSyntaxOff",
+    "named": false
+  },
+  {
+    "type": "\\ExplSyntaxOn",
+    "named": false
+  },
+  {
     "type": "\\GLS",
     "named": false
   },
@@ -10124,6 +10244,18 @@
   },
   {
     "type": "\\ProvideExpandableDocumentCommand",
+    "named": false
+  },
+  {
+    "type": "\\ProvidesExplClass",
+    "named": false
+  },
+  {
+    "type": "\\ProvidesExplFile",
+    "named": false
+  },
+  {
+    "type": "\\ProvidesExplPackage",
     "named": false
   },
   {
