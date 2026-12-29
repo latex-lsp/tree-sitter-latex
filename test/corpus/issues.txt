@@ -207,7 +207,14 @@ rm -rf "$(biber --cache)"
     (begin
       (curly_group_text
         (text
-          (word))))
+          (word)))
+      (brack_group_key_value
+        (key_value_pair
+          (text
+            (word))
+          (value
+            (text
+              (word))))))
     (source_code)
     (end
       (curly_group_text
